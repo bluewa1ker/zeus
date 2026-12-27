@@ -15,7 +15,6 @@ Findings from reviewing the code on `main` (2026-10-25), updated for the Astro w
 | B9 | No automated tests (`bun run test` is a placeholder) | Regressions are caught only by lint, type check and manual checks on Preview | Add unit tests for utilities/hooks and a Playwright smoke test of key routes |
 | B10 | Redirect changes reach the website through a per-instance cache of 60 seconds plus ISR | A new redirect for a path that already has a cached page takes effect when `/api/revalidate` re-renders that path; a path that has no page yet is redirected after at most 60 seconds | Acceptable; re-render the `from` path explicitly if faster changes are needed |
 | B11 | Revalidation of a Preview deployment fails while the website project is behind Vercel Authentication | Preview pages refresh only after 600 seconds | Enable "Protection Bypass for Automation" on the website project (Vercel then provides `VERCEL_AUTOMATION_BYPASS_SECRET`) |
-| B12 | `@astrojs/vercel` does not know Node.js 26 and writes `nodejs24.x` | Fixed by `apps/web/scripts/set-function-runtime.mjs` after each build | Remove the script once the adapter supports Node.js 26 |
 | B13 | Every uncached website render depends on the CMS | While the CMS is down, cached pages keep working, but uncached pages fail, header and footer render without navigation, sitemaps return 503 | Keep the CMS out of Deployment Protection in production and monitor it |
 
 ## Template leftovers
