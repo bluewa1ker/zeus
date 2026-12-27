@@ -25,7 +25,7 @@ Both projects belong to the same Vercel team and are connected to this repositor
 | Framework preset | Astro (`framework` in `vercel.json`) | Next.js |
 | Include files outside the Root Directory | Enabled (default) | Enabled (default) |
 | Build command | `bun run build` (from `vercel.json`) | `bun run build` (from `vercel.json`) |
-| Install command | Default (Vercel detects the Bun workspace from the root `bun.lock`) | Default |
+| Install command | `bunx bun@1.5.0 install --frozen-lockfile` (from `vercel.json`) | Same |
 | Node.js | 26 (`NODE_VERSION` in `vercel.json`) | 26 |
 | Production domains | `ausor.ai`, `www.ausor.ai` → redirect | `cms.ausor.ai` |
 | Preview domain | `preview.ausor.ai` | Vercel preview URL |
@@ -36,6 +36,7 @@ Notes:
 
 - The website project is the original Vercel project (its domain, variables and Analytics history were kept); its Root Directory was changed to `apps/web` when the split reached `main`.
 - `buildCommand` in each `vercel.json` overrides any Build Command left in the dashboard (an old `pnpm run ci` override existed).
+- Vercel ignores `packageManager` and installs with its own Bun 1 release (1.3.14 in December 2026), so `installCommand` runs the pinned Bun through `bunx`. Run from the Root Directory, `bun install` still installs the whole workspace from the root `bun.lock`. Bump this version together with `packageManager`, the `Dockerfile` and CI.
 - "Skip unaffected projects" is enabled, so a change that only touches one app builds only that project. Changes under `packages/core` or the root rebuild both.
 - Preview deployments are protected by Vercel Authentication. The website reads the preview CMS with `CMS_PROTECTION_BYPASS` (the CMS project's "Protection Bypass for Automation" secret). Enabling the same feature on the website project lets `/api/revalidate` re-render its own protected Preview pages.
 

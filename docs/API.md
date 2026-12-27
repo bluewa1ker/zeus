@@ -50,7 +50,7 @@ Returns `201` with the created document, or `4xx` with `{ "errors": [{ "message"
 | Method | Path | Auth | Description |
 |---|---|---|---|
 | POST | `/next/seed` | Session | **Destructive.** Clears pages, posts, media, categories, forms, form submissions, search and the navigation globals, then loads demo content. Returns `{ "success": true }`, `403` without a session, `500` on failure. Max duration 60 s. Called by the dashboard Seed button. |
-| GET | `/api/sentry-test` | — | Sends a Sentry log; `404` in production |
+| GET | `/api/sentry-test` | — | Sends a Sentry log and returns `{ "message", "node", "timestamp" }`, where `node` is the Node.js version of the running function (`process.version`); `404` in production |
 | POST | `/api/sentry-test` | — | Throws and captures a test error; returns `500` by design; `404` in production |
 
 ## Website (ausor.ai, `apps/web`)

@@ -5,7 +5,7 @@
 | Tool | Version | Notes |
 |---|---|---|
 | Node.js | 26.15.1 | `.nvmrc`; `engines` allows `>=26.15.1 <27` |
-| Bun | 1.4.4 | `packageManager` in `package.json`; used for installs and scripts |
+| Bun | 1.5.0 | `packageManager` in `package.json`; used for installs and scripts |
 | PostgreSQL | 16 recommended | Local server, Docker, or a hosted development database |
 | Git | any recent | |
 

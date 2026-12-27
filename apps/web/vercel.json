@@ -1,6 +1,7 @@
 {
   "framework": "astro",
   "buildCommand": "bun run build",
+  "installCommand": "bunx bun@1.5.0 install --frozen-lockfile",
   "build": {
     "env": {
       "NODE_VERSION": "26"
