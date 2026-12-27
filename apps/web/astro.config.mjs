@@ -19,6 +19,7 @@ if (process.env.VERCEL_ENV === 'production') {
 const sentryEnvironment =
   { production: 'production', preview: 'staging' }[process.env.VERCEL_ENV ?? ''] ?? 'development'
 const hasSentryDSN = Boolean(process.env.SENTRY_DSN || process.env.NEXT_PUBLIC_SENTRY_DSN)
+const hasSentryAuthToken = Boolean(process.env.SENTRY_AUTH_TOKEN)
 
 // Every route is rendered on demand (draft preview needs the request's cookies) and the HTML is
 // cached by Vercel ISR. The CMS re-renders changed paths through /api/revalidate, which sends the
@@ -44,7 +45,8 @@ export default defineConfig({
       org: process.env.SENTRY_ORG,
       project: process.env.SENTRY_PROJECT,
       authToken: process.env.SENTRY_AUTH_TOKEN,
-      sourcemaps: { disable: !process.env.SENTRY_AUTH_TOKEN },
+      // Without an auth token nothing can be uploaded, so skip both the upload and the debug IDs
+      sourcemaps: { upload: hasSentryAuthToken, injectDebugIds: hasSentryAuthToken },
       telemetry: false,
     }),
   ],

@@ -69,12 +69,11 @@ Set the variables from [CONFIGURATION.md](./CONFIGURATION.md) on both projects f
 1. `createNextConfig()` checks `requiredEnv` (production only), wraps the config with Payload and, when `SENTRY_ORG`/`SENTRY_PROJECT` are set, with Sentry (source maps uploaded, then deleted from the output).
 2. Output is `standalone` so the same build works in Docker.
 
-**Website** (`apps/web`): `bun run build` runs `astro build`, then `scripts/set-function-runtime.mjs`.
+**Website** (`apps/web`): `bun run build` runs `astro build`.
 
 1. `astro.config.mjs` checks `NEXT_PUBLIC_CMS_URL` and `REVALIDATION_SECRET` (production only) and derives the ISR bypass token from `REVALIDATION_SECRET`.
-2. `@astrojs/vercel` writes the Build Output API layout in `.vercel/output`: static assets, one Vercel Function for every route, and the ISR configuration. No page is generated during the build and the CMS is not contacted, so a website build works while the CMS is down.
+2. `@astrojs/vercel` writes the Build Output API layout in `.vercel/output`: static assets, one Vercel Function for every route, and the ISR configuration. The function runtime follows the Node.js major that ran the build (`nodejs26.x`). No page is generated during the build and the CMS is not contacted, so a website build works while the CMS is down.
 3. The Sentry integration uploads source maps when `SENTRY_AUTH_TOKEN` is set.
-4. `set-function-runtime.mjs` sets the function runtime to `nodejs26.x`, because the adapter falls back to `nodejs24.x` on Node.js versions it does not know. Remove the script once the adapter supports Node.js 26.
 
 Builds do **not** run database migrations.
 
