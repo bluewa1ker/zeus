@@ -83,7 +83,7 @@ Direct pushes to `development` only run CodeQL ("Lint and Type Check" runs on pu
 - Pull requests target `development` and are assigned to the repository owner. Merge them into `development`, then ship as a normal change.
 - GitHub reads the file from `main` only, so edits to it take effect after they reach production.
 - Major updates of `@types/node` (follows the Node.js runtime major), `graphql`, `eslint` and `typescript` are ignored on purpose; remove the `ignore` entry when you are ready to upgrade.
-- Dependabot does not update the Node.js and Bun versions pinned in `.nvmrc`, `engines`, `packageManager`, the `Dockerfile` and the workflows; bump those by hand.
+- Dependabot does not update the Node.js and Bun versions pinned in `.nvmrc`, `engines`, `packageManager`, the `Dockerfile`, the workflows and (for Bun) `installCommand` in each `vercel.json`; bump those by hand.
 - Vercel does not deploy Dependabot branches (only `main` and `preview` are deployed), so a Dependabot pull request gets no preview deployment. Its checks are the "Lint and Type Check" job of `deploy.yml`, which runs on pull requests into `development`. It does not build the apps, and CodeRabbit skips bot pull requests (comment `@coderabbitai review` to request one), so for Payload, Next.js or Astro upgrades also run `bun run build` locally before merging, or rely on the preview deployment and the preview → main pull request.
 
 ## Hotfixes

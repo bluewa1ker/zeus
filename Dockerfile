@@ -5,6 +5,8 @@
 # with @astrojs/vercel and has no standalone server, so it cannot be packaged with this Dockerfile.
 
 FROM node:26.15.1-alpine AS base
+# Keep in sync with packageManager in package.json
+ENV BUN_VERSION=1.5.0
 
 # Install dependencies only when needed
 FROM base AS deps
@@ -13,7 +15,7 @@ RUN apk add --no-cache libc6-compat curl bash
 WORKDIR /app
 
 # Install Bun
-RUN curl -fsSL https://bun.sh/install | bash
+RUN curl -fsSL https://bun.sh/install | bash -s "bun-v${BUN_VERSION}"
 ENV PATH="/root/.bun/bin:${PATH}"
 
 # Toggle reproducible installs when desired
@@ -46,7 +48,7 @@ RUN usermod -l vscode node && \
 # Install Bun for development
 USER vscode
 WORKDIR /home/vscode
-RUN curl -fsSL https://bun.sh/install | bash
+RUN curl -fsSL https://bun.sh/install | bash -s "bun-v${BUN_VERSION}"
 # ENV PATH for global availability
 ENV BUN_INSTALL="/home/vscode/.bun"
 ENV PATH="$BUN_INSTALL/bin:$PATH"
@@ -76,7 +78,7 @@ RUN apk add --no-cache curl bash
 WORKDIR /app
 
 # Install Bun
-RUN curl -fsSL https://bun.sh/install | bash
+RUN curl -fsSL https://bun.sh/install | bash -s "bun-v${BUN_VERSION}"
 ENV PATH="/root/.bun/bin:${PATH}"
 
 COPY --from=deps /app/node_modules ./node_modules
